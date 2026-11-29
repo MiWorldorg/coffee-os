@@ -35,7 +35,7 @@ class CoffeeOSInventoryController extends Controller
     {
         $data = $request->validate([
             'type' => ['required', 'in:received,used,adjustment'],
-            'quantity' => ['required', 'integer', 'min:1', 'max:100000'],
+            'quantity' => ['required', 'integer', 'min:0', 'max:100000'],
             'reason' => ['nullable', 'string', 'max:255'],
         ]);
 
@@ -43,6 +43,9 @@ class CoffeeOSInventoryController extends Controller
             $locked = Product::query()->lockForUpdate()->findOrFail($product->id);
             $before = (int) $locked->stock_quantity;
             $quantity = (int) $data['quantity'];
+            if ($data['type'] !== 'adjustment' && $quantity < 1) {
+                throw ValidationException::withMessages(['quantity' => ['Quantity must be at least 1 for received or used movements.']]);
+            }
             $after = match ($data['type']) {
                 'received' => $before + $quantity,
                 'used' => $before - $quantity,
