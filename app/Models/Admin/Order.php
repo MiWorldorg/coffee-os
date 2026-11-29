@@ -10,16 +10,14 @@ class Order extends Model
 {
     use HasFactory;
 
+    protected $fillable = ['status', 'user_id', 'total_price', 'items'];
 
-    protected $fillable=[
-        'status',
-        'user_id',
-        'total_price'
+    protected $casts = [
+        'items' => 'array',
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class);
     }
-
 }
