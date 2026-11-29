@@ -15,7 +15,8 @@ return new class extends Migration
 
         Schema::create('stock_movements', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained('products')->cascadeOnDelete();
+            $table->foreignId('product_id')->nullable()->constrained('products')->nullOnDelete();
+            $table->string('product_name');
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->string('type', 20);
             $table->integer('quantity_change');
