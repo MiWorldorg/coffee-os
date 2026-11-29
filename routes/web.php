@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\Dashboard\AdminDashboardController;
+use App\Http\Controllers\Admin\Dashboard\CoffeeOSDashboardDataController;
 use App\Http\Controllers\Admin\Profile\AdminProfileController;
 use App\Http\Controllers\Admin\User\AdminUserController;
 use App\Http\Controllers\Admin\Order\AdminOrderController;
@@ -29,6 +30,7 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
     // Temporary authenticated preview for the integrated Svelte frontend.
     Route::view('/svelte-preview', 'coffeeos')->name('svelte.preview');
+    Route::get('/coffeeos-data', [CoffeeOSDashboardDataController::class, 'index']);
     Route::get('/coffeeos-products', [CoffeeOSProductController::class, 'index']);
     Route::post('/coffeeos-products', [CoffeeOSProductController::class, 'store']);
     Route::post('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'update']);
