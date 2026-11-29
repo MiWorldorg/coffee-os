@@ -39,7 +39,10 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
     Route::get('/coffeeos-orders', [CoffeeOSOrderController::class, 'index']);
     Route::post('/coffeeos-orders', [CoffeeOSOrderController::class, 'store']);
     Route::patch('/coffeeos-orders/{order}/status', [CoffeeOSOrderController::class, 'updateStatus']);
-    Route::get('/coffeeos-analytics', [CoffeeOSAnalyticsController::class, 'index']);\n    Route::get('/coffeeos-settings', [CoffeeOSSettingsController::class, 'show']);\n    Route::put('/coffeeos-settings', [CoffeeOSSettingsController::class, 'update']);\n    Route::get('/coffeeos-inventory', [CoffeeOSInventoryController::class, 'index']);
+    Route::get('/coffeeos-analytics', [CoffeeOSAnalyticsController::class, 'index']);
+    Route::get('/coffeeos-settings', [CoffeeOSSettingsController::class, 'show']);
+    Route::put('/coffeeos-settings', [CoffeeOSSettingsController::class, 'update']);
+    Route::get('/coffeeos-inventory', [CoffeeOSInventoryController::class, 'index']);
     Route::get('/coffeeos-inventory/movements', [CoffeeOSInventoryController::class, 'movements']);
     Route::post('/coffeeos-inventory/{product}/adjust', [CoffeeOSInventoryController::class, 'adjust']);
 
