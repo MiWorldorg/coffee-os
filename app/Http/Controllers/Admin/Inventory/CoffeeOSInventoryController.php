@@ -63,6 +63,7 @@ class CoffeeOSInventoryController extends Controller
 
             return StockMovement::create([
                 'product_id' => $locked->id,
+                'product_name' => $locked->name,
                 'user_id' => $request->user()->id,
                 'type' => $data['type'],
                 'quantity_change' => $after - $before,
