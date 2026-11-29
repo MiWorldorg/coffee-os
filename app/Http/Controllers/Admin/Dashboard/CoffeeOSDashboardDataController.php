@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Admin\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Customer;
+use App\Models\Admin\Order;
 use App\Models\Admin\Product;
-use App\Models\Sales;
 use Illuminate\Http\JsonResponse;
 
 class CoffeeOSDashboardDataController extends Controller
@@ -16,8 +16,8 @@ class CoffeeOSDashboardDataController extends Controller
             'summary' => [
                 'products' => Product::count(),
                 'customers' => Customer::count(),
-                'orders' => Sales::count(),
-                'revenue' => (float) Sales::sum('amount'),
+                'orders' => Order::count(),
+                'revenue' => (float) Order::sum('total_price') / 100,
             ],
             'products' => Product::query()
                 ->select(['id', 'name', 'description', 'price', 'image_location'])
