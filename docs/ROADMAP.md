@@ -79,11 +79,13 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 
 - Repository: `MiWorldorg/coffee-os`
 - Default branch: `master`
-- Phase 1: initial configuration and route review started
-- Phase 4: dashboard and product catalog implementation committed
-- Phase 5: POS and order management implementation committed
-- Phase 6: inventory management implementation committed on `feat/phase-7-inventory`
-- Phase 2: implementation and frontend build verification complete; Laravel runtime verification pending
-- Phase 3: initial design-system shell implemented on `feat/phase-3-design-system`
+- Phase 1: initial audit and architecture documentation committed.
+- Phase 2: integrated Svelte/Vite foundation and frontend CI build committed; Laravel runtime verification pending.
+- Phase 3: initial responsive design-system shell committed.
+- Phase 4: dashboard data integration implemented.
+- Phase 5: Svelte product catalog implemented.
+- Phase 6: POS and order management implemented.
+- Phase 7: inventory management and POS stock deduction implemented on `feat/phase-7-inventory`.
+- Verification across the Laravel runtime, database migrations, and end-to-end workflows remains deferred.
 
-See [Phase 1 Audit](PHASE-1-AUDIT.md) and [Architecture](ARCHITECTURE.md).
+See [Phase 1 Audit](PHASE-1-AUDIT.md), [Architecture](ARCHITECTURE.md), and [Phase 7 Inventory](PHASE-7-INVENTORY.md).
