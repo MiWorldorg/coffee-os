@@ -12,7 +12,7 @@ class CoffeeOSProductController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(Product::query()->select(['id', 'name', 'description', 'price', 'image_location'])->orderByDesc('id')->paginate(12));
+        return response()->json(Product::query()->select(['id', 'name', 'description', 'price', 'stock_quantity', 'low_stock_threshold', 'image_location'])->orderByDesc('id')->paginate(12));
     }
 
     public function store(Request $request): JsonResponse
