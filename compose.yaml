@@ -52,8 +52,6 @@ services:
     ports:
       - "5173:5173"
     command: npm run dev -- --host 0.0.0.0
-    depends_on:
-      - app
 
 volumes:
   coffeeos_mysql_data:
