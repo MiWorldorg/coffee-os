@@ -1,132 +1,96 @@
 # CoffeeOS local development with Docker
 
-Docker provides a project-isolated PHP runtime so CoffeeOS does not change or depend on the PHP version installed on the host. The Compose stack uses PHP 8.3, MySQL 8, and Node.js 20.
+Docker Compose is the standard local development environment for CoffeeOS. The `./coffee` command runner wraps common operations so contributors do not need to memorize Docker commands.
 
 ## Requirements
 
 - Docker Engine or Docker Desktop with Docker Compose v2.
 - Git.
 
-No host PHP, Composer, Node.js, npm, or MySQL installation is required for this workflow.
+No host PHP, Composer, Node.js, npm, or MySQL installation is required.
 
 ## First-time setup
 
-Run these commands from the repository root.
-
-1. Copy the example environment file:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Build the PHP image:
-
-   ```bash
-   docker compose build app
-   ```
-
-3. Confirm the isolated PHP version:
-
-   ```bash
-   docker compose run --rm --no-deps app php -v
-   ```
-
-   The container uses PHP 8.3. Your host PHP installation is not changed.
-
-4. Install PHP dependencies inside the container:
-
-   ```bash
-   docker compose run --rm --no-deps app composer install
-   ```
-
-   Composer dependencies are stored in a named Docker volume, not in a host PHP environment.
-
-5. Generate the Laravel application key:
-
-   ```bash
-   docker compose run --rm --no-deps app php artisan key:generate
-   ```
-
-6. Install frontend dependencies in the Node 20 container:
-
-   ```bash
-   docker compose run --rm frontend npm ci
-   ```
-
-7. Start the database and wait for its health check:
-
-   ```bash
-   docker compose up -d db
-   docker compose ps
-   ```
-
-8. Run database migrations and create the public storage link:
-
-   ```bash
-   docker compose run --rm app php artisan migrate
-   docker compose run --rm app php artisan storage:link
-   ```
-
-9. Start the application and Vite development server:
-
-   ```bash
-   docker compose up -d app frontend
-   ```
-
-10. Open [http://localhost:8000](http://localhost:8000). The authenticated CoffeeOS workspace is at [http://localhost:8000/admin](http://localhost:8000/admin).
-
-## Daily commands
-
-Start the stack:
+From the repository root, run:
 
 ```bash
-docker compose up -d
+./coffee setup
 ```
 
-Follow application logs:
+The command runner performs the following steps:
+
+1. Creates `.env` from `.env.example` if it does not exist.
+2. Builds the project PHP 8.3 image.
+3. Installs Composer dependencies inside the PHP container.
+4. Generates `APP_KEY` only if the existing `.env` does not already contain one.
+5. Installs frontend dependencies using Node.js 20.
+6. Starts MySQL and waits for its health check.
+7. Runs Laravel migrations and creates the public storage link.
+8. Starts Laravel and Vite.
+
+Your host PHP installation is not changed. Open [http://localhost:8000](http://localhost:8000); the authenticated Svelte workspace is at [http://localhost:8000/admin](http://localhost:8000/admin).
+
+## Command reference
+
+Run `./coffee help` for the built-in help.
+
+| Command | Action |
+|---|---|
+| `./coffee setup` | Initialize dependencies/database and start the stack |
+| `./coffee start` | Start all Compose services |
+| `./coffee stop` | Stop services and preserve volumes |
+| `./coffee restart` | Restart app and frontend |
+| `./coffee status` | Show Compose service status |
+| `./coffee logs [service]` | Follow logs |
+| `./coffee shell` | Open Bash in the PHP container |
+| `./coffee migrate` | Apply pending migrations |
+| `./coffee artisan <args>` | Run Artisan commands |
+| `./coffee composer <args>` | Run Composer in the PHP container |
+| `./coffee npm <args>` | Run npm in the Node container |
+| `./coffee build` | Build production frontend assets |
+| `./coffee test` | Run Laravel tests |
+| `./coffee reset` | Delete all Compose containers and named volumes after explicit confirmation |
+
+Examples:
 
 ```bash
-docker compose logs -f app frontend
+./coffee artisan route:list
+./coffee artisan optimize:clear
+./coffee composer require vendor/package
+./coffee npm run lint
+./coffee logs db
 ```
 
-Run Artisan commands:
+## Services and images
 
-```bash
-docker compose exec app php artisan route:list
-docker compose exec app php artisan migrate
-docker compose exec app php artisan optimize:clear
-```
+- `app`: project PHP 8.3 CLI image with Composer and Laravel runtime extensions.
+- `frontend`: Node.js 20 container for Vite and npm.
+- `db`: MySQL 8.0 with a health check.
 
-Build production frontend assets:
-
-```bash
-docker compose run --rm frontend npm run build
-```
-
-Stop containers without deleting database data:
-
-```bash
-docker compose down
-```
+The app and frontend source directories are bind-mounted for live development. Composer dependencies, npm dependencies, and MySQL data use named Docker volumes.
 
 ## Database connection
 
-Inside Compose, Laravel connects to MySQL at hostname `db`, port `3306`. From the host machine, the database is exposed at `127.0.0.1:3307`.
+Inside Compose, Laravel connects to MySQL at hostname `db`, port `3306`. From the host machine, MySQL is exposed at `127.0.0.1:3307`.
 
 The default credentials in `compose.yaml` are for local development only. Do not reuse them outside a disposable local environment.
 
 ## Persistence and reset
 
-MySQL data, Composer dependencies, and Node dependencies are stored in named Docker volumes. Stopping containers does not remove these volumes.
+`./coffee stop` preserves database and dependency volumes.
 
-To remove the local database and dependency volumes and start over:
+To completely reset the local environment, run:
 
 ```bash
-docker compose down -v
+./coffee reset
 ```
 
-**Warning:** `docker compose down -v` permanently deletes the CoffeeOS local database and the named dependency volumes.
+The command asks for the exact confirmation `RESET` before deleting volumes. This permanently deletes the local MySQL database and the named dependency volumes.
 
 ## Authentication note
 
-The Svelte workspace is protected by the existing `auth` and `admin` middleware. A fresh database may not contain an administrator account. Use the application's existing account creation/admin process; this Docker setup does not create or bypass an admin user.
+The Svelte workspace is protected by the existing `auth` and `admin` middleware. A fresh database may not contain an administrator account. Use the application's existing account creation/admin process; this setup does not create or bypass an admin user.
+
+## Production note
+
+This Compose configuration is for local development. A production deployment should use a separately reviewed production image/configuration, non-root runtime, secret management, health checks, persistent storage, TLS termination, backups, and a documented rollback procedure.
