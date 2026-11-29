@@ -17,6 +17,15 @@ The new `.github/workflows/coffeeos-ci.yml` workflow covers:
 - Database migrations against SQLite.
 - Existing automated tests, including login-page availability and guest redirection from the protected admin dashboard.
 
+## Docker-based local development
+
+- Added a PHP 8.3 Docker image with Composer and the required Laravel database/runtime extensions.
+- Added Docker Compose services for Laravel, MySQL 8, and Node.js 20/Vite.
+- Added named volumes for Composer dependencies, Node dependencies, and persistent local MySQL data.
+- Added a Docker ignore file and a step-by-step local setup guide.
+- Updated the README to make the isolated Docker workflow the recommended setup, without requiring developers to change their host PHP version.
+- Docker configuration is committed but still requires first-run validation on a developer machine.
+
 ## Documentation
 - Replaced the Laravel starter README with CoffeeOS stack, setup, build, and deployment instructions.
 - Updated the architecture and roadmap to reflect the Svelte-first application and remaining release gates.
