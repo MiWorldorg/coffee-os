@@ -5,7 +5,7 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 ## Principles
 
 - Preserve working Laravel functionality and existing data structures where practical.
-- Migrate Vue screens incrementally; do not remove Vue until equivalent Svelte screens are verified.
+- Keep Svelte as the sole interactive frontend; avoid reintroducing legacy frontend frameworks.
 - Keep business rules and authorization on the Laravel server.
 - Prefer same-origin Laravel session authentication for the integrated application, subject to an authentication audit.
 - Upgrade dependencies in controlled, testable steps.
@@ -70,35 +70,31 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - [x] Add persisted business name, currency, timezone, and receipt-footer settings.
 - [x] Add protected Laravel APIs and Svelte screens for analytics and settings.
 - [ ] Verify reporting against reconciled order records and confirm the currency convention.
-- [ ] Migrate remaining Vue screens and remove Vue dependencies only after confirming no remaining references.
-- Exit criteria: analytics/settings verified and all remaining Vue entry points inventoried before retirement.
+- Exit criteria: analytics and settings behavior is verified against agreed business rules.
 
-**Status:** Analytics and settings implementation is on `feat/phase-8-analytics-settings`. Vue retirement is intentionally deferred: the legacy Blade application layout still loads `resources/js/app.js`, which mounts Vue, and legacy auth/application views have not yet been migrated or verified. Removing Vue now would risk breaking existing pages.
+**Status:** Analytics and settings implementation is on `feat/phase-8-analytics-settings`.
 
-### Phase 9 — Verification, Vue retirement, and release readiness
-- Migrate or retire remaining Vue-dependent legacy screens after a complete usage audit.
-- Run migrations, automated tests, production build, authorization checks, accessibility checks, and end-to-end workflows.
-- Complete security, performance, backup, deployment, and documentation checks.
-- Prepare release notes, demo data, and v1.0.0.
-- Exit criteria: Svelte is the sole application frontend, verification passes, and production deployment is repeatable.
+### Phase 9 — Verification and release readiness
+- [x] Audit frontend references; remove the unused Vue app, example component, Vite plugin, and dependencies.
+- [x] Make the Svelte workspace the authenticated admin dashboard entry point.
+- [x] Add CI for frontend builds, Composer validation, PHP syntax, route registration, migrations, and automated tests.
+- [x] Replace the Laravel starter README with CoffeeOS setup and deployment guidance.
+- [ ] Pass CI and resolve all build, migration, and automated-test failures.
+- [ ] Complete MySQL staging migration and data reconciliation.
+- [ ] Verify POS, inventory concurrency, analytics/currency, settings, authorization, CSRF, and browser workflows.
+- [ ] Complete accessibility, security, backup/restore, and deployment checks.
+- [ ] Prepare release notes and a version tag only after sign-off.
+- Exit criteria: CI is green, MySQL staging is verified, critical workflows pass, and production deployment is repeatable.
 
-### Phase 9 — Release readiness
-- Complete security, accessibility, performance, backup, deployment, and documentation checks.
-- Prepare release notes, demo data, and v1.0.0.
-- Exit criteria: repeatable production deployment and documented release.
+**Status:** Phase 9 implementation is on `chore/phase-9-release-readiness`. Vue has been removed from the application build; release approval remains blocked on CI and staging verification.
 
 ## Current status
 
 - Repository: `MiWorldorg/coffee-os`
 - Default branch: `master`
-- Phase 1: initial audit and architecture documentation committed.
-- Phase 2: integrated Svelte/Vite foundation and frontend CI build committed; Laravel runtime verification pending.
-- Phase 3: initial responsive design-system shell committed.
-- Phase 4: dashboard data integration implemented.
-- Phase 5: Svelte product catalog implemented.
-- Phase 6: POS and order management implemented.
-- Phase 7: inventory management and POS stock deduction implemented on `feat/phase-7-inventory`.
-- Phase 8: order-based analytics and persisted business settings implemented on `feat/phase-8-analytics-settings`; Vue retirement remains deferred pending a full legacy-screen migration.
-- Verification across the Laravel runtime, database migrations, and end-to-end workflows remains deferred.
+- Phases 1–8: implementation branches and documentation are available; changes remain subject to the stacked pull-request review sequence.
+- Phase 9: release-readiness implementation is on `chore/phase-9-release-readiness`.
+- Vue application code and dependencies have been removed from the active frontend toolchain.
+- Automated verification is being introduced; production readiness is not claimed until CI and MySQL staging checks pass.
 
-See [Phase 1 Audit](PHASE-1-AUDIT.md), [Architecture](ARCHITECTURE.md), and [Phase 7 Inventory](PHASE-7-INVENTORY.md).
+See [Phase 1 Audit](PHASE-1-AUDIT.md), [Architecture](ARCHITECTURE.md), and [Phase 9 Release Readiness](PHASE-9-RELEASE-READINESS.md).
