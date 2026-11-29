@@ -52,7 +52,7 @@ This project is under active revival. See [the roadmap](docs/ROADMAP.md) for pha
    npm run dev
    ```
 
-6. Sign in with an account authorized by the application's existing admin middleware. The integrated Svelte workspace preview is currently available at `/admin/svelte-preview`.
+6. Sign in with an account authorized by the application's existing admin middleware. The integrated Svelte workspace is available at `/admin` after signing in with an authorized admin account.
 
 ## Production build
 
