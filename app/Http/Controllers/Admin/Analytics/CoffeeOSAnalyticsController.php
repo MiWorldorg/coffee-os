@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin\Analytics;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Order;
-use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -35,7 +34,9 @@ class CoffeeOSAnalyticsController extends Controller
         $daily = [];
 
         foreach ($orders as $order) {
-            $date = $range === '12m'\n                ? $order->created_at->copy()->startOfMonth()->toDateString()\n                : $order->created_at->toDateString();
+            $date = $range === '12m'
+                ? $order->created_at->copy()->startOfMonth()->toDateString()
+                : $order->created_at->toDateString();
             $daily[$date] ??= ['date' => $date, 'revenue' => 0, 'orders' => 0];
             $daily[$date]['revenue'] += (float) $order->total_price / 100;
             $daily[$date]['orders']++;
