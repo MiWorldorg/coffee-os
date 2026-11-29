@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class StockMovement extends Model
 {
     protected $fillable = [
-        'product_id', 'user_id', 'type', 'quantity_change',
+        'product_id', 'product_name', 'user_id', 'type', 'quantity_change',
         'quantity_before', 'quantity_after', 'reason',
     ];
 
