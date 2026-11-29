@@ -13,9 +13,7 @@ CoffeeOS uses one Laravel application with an integrated Svelte frontend. It is 
 
 ## Frontend integration status
 
-The initial Svelte foundation is being introduced alongside the existing Vue entry point. The temporary preview is served at the authenticated admin route `/admin/svelte-preview` using `resources/views/coffeeos.blade.php`. It loads `resources/js/coffeeos.js` and `resources/js/app.css`; the Svelte root component is `resources/js/svelte/App.svelte`.
-
-The current transition intentionally retains the Vue plugin and Vue application entry point. The Svelte preview uses Tailwind CSS 3.4. The npm manifest moves the Vite toolchain to Vite 5 and Laravel Vite Plugin 1, with Svelte 5 and the Svelte Vite plugin. The npm lockfile must be regenerated before using `npm ci` or treating this branch as build-verified.
+ The Svelte workspace is served from the authenticated admin dashboard route (`/admin`) using `resources/views/coffeeos.blade.php`. It loads `resources/js/coffeeos.js` and `resources/js/app.css`; the Svelte root component is `resources/js/svelte/App.svelte`. The default Laravel auth shell retains a small Bootstrap/Axios entry point for legacy authentication pages. Vue has been removed from the active Vite configuration, package manifest, and frontend source tree. Tailwind scans Blade, JavaScript, and Svelte files.
 
 ## Request flow
 
