@@ -1,12 +1,15 @@
 <?php
 
 use App\Http\Controllers\Admin\Dashboard\AdminDashboardController;
+use App\Http\Controllers\Admin\Dashboard\CoffeeOSDashboardDataController;
 use App\Http\Controllers\Admin\Profile\AdminProfileController;
 use App\Http\Controllers\Admin\User\AdminUserController;
 use App\Http\Controllers\Admin\Order\AdminOrderController;
 use App\Http\Controllers\Admin\Product\AdminProductController;
 use App\Http\Controllers\Admin\Customer\AdminCustomerController;
 use App\Http\Controllers\Admin\Sales\AdminSalesController;
+use App\Http\Controllers\Admin\Product\CoffeeOSProductController;
+use App\Http\Controllers\Admin\Order\CoffeeOSOrderController;
 
 use App\Http\Controllers\Admin\Analytic\AdminAnalyticController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +27,17 @@ use Illuminate\Support\Facades\Route;
 //->middleware(["auth","admin"])
 
 Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
+
+    // Temporary authenticated preview for the integrated Svelte frontend.
+    Route::view('/svelte-preview', 'coffeeos')->name('svelte.preview');
+    Route::get('/coffeeos-data', [CoffeeOSDashboardDataController::class, 'index']);
+    Route::get('/coffeeos-products', [CoffeeOSProductController::class, 'index']);
+    Route::post('/coffeeos-products', [CoffeeOSProductController::class, 'store']);
+    Route::post('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'update']);
+    Route::delete('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'destroy']);
+    Route::get('/coffeeos-orders', [CoffeeOSOrderController::class, 'index']);
+    Route::post('/coffeeos-orders', [CoffeeOSOrderController::class, 'store']);
+    Route::patch('/coffeeos-orders/{order}/status', [CoffeeOSOrderController::class, 'updateStatus']);
 
     //admin-dashboard
 
