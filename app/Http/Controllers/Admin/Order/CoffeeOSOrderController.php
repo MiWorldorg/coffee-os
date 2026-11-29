@@ -50,6 +50,7 @@ class CoffeeOSOrderController extends Controller
 
                 StockMovement::create([
                     'product_id' => $product->id,
+                    'product_name' => $product->name,
                     'user_id' => $request->user()->id,
                     'type' => 'sale',
                     'quantity_change' => -$quantity,
