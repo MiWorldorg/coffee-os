@@ -48,3 +48,10 @@ This branch is not declared production-ready. The following require a green CI r
 
 ## Verification status
 GitHub Actions run #19 passed on the final branch head. The reproducible `npm ci` install and production build, Composer validation/install, PHP syntax checks, Laravel route registration, SQLite migrations, and automated tests all completed successfully. No local runtime, MySQL staging, or browser end-to-end verification is claimed by this document.
+
+
+## Developer command runner
+
+- Added the executable `./coffee` command runner for first-time setup, service lifecycle, logs, shell access, Artisan, Composer, npm, builds, tests, and an explicitly confirmed destructive reset.
+- The README now uses `./coffee setup` as the one-command quickstart.
+- Docker remains the isolated local development environment; production deployment must use a separately reviewed configuration.
