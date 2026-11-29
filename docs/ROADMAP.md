@@ -41,24 +41,28 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 
 **Status:** Initial design-system shell is implemented on `feat/phase-3-design-system`. The dashboard is illustrative and intentionally not connected to live business data.
 
-### Phase 4 — Authentication and first migrated modules
-- Verify login, logout, session handling, CSRF, middleware, and role/permission behavior.
-- Migrate dashboard and products first, then customers and orders.
-- Keep authorization and validation server-side.
-- Exit criteria: migrated modules pass functional and authorization checks.
+### Phase 4 — Dashboard and product catalog
+- [x] Add a Laravel-backed dashboard summary endpoint.
+- [x] Migrate the product catalog to Svelte with create, update, delete, search, and image upload.
+- [ ] Verify existing authentication and authorization behavior in a running environment.
+- Exit criteria: dashboard and product workflows verified against the existing database.
 
-### Phase 5 — POS and sales workflows
-- Implement cart, checkout, order lifecycle, payment recording, and sales history.
-- Verify totals and state transitions on the server.
-- Exit criteria: tested end-to-end order workflow.
+### Phase 5 — POS and order management
+- [x] Add a POS cart, quantity controls, and server-side order creation.
+- [x] Add order item snapshots, order history, pagination, and status updates.
+- [ ] Verify order totals, currency conventions, and end-to-end checkout.
+- Exit criteria: verified order lifecycle and sales history.
 
-### Phase 6 — Inventory and customer operations
-- Implement ingredients, stock movements, recipe consumption, low-stock alerts, and customer history/loyalty where requirements are defined.
-- Exit criteria: inventory changes reconcile with order workflows.
+### Phase 6 — Inventory management
+- [x] Add product stock quantities and low-stock thresholds.
+- [x] Add stock movement history and adjustment workflows.
+- [x] Deduct stock atomically during POS checkout and reject insufficient stock.
+- [ ] Verify migrations, concurrency behavior, and stock/order reconciliation.
+- Exit criteria: inventory movements reconcile with POS orders.
 
 ### Phase 7 — Analytics, settings, and Vue retirement
-- Complete reports, settings, and remaining migrated screens.
-- Remove Vue dependencies and legacy components only after confirming no remaining references.
+- Complete reports and settings.
+- Migrate remaining Vue screens and remove Vue dependencies only after confirming no remaining references.
 - Exit criteria: Svelte is the sole application frontend and regression checks pass.
 
 ### Phase 8 — Release readiness
@@ -71,6 +75,9 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - Repository: `MiWorldorg/coffee-os`
 - Default branch: `master`
 - Phase 1: initial configuration and route review started
+- Phase 4: dashboard and product catalog implementation committed
+- Phase 5: POS and order management implementation committed
+- Phase 6: inventory management implementation committed on `feat/phase-7-inventory`
 - Phase 2: implementation and frontend build verification complete; Laravel runtime verification pending
 - Phase 3: initial design-system shell implemented on `feat/phase-3-design-system`
 
