@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
     // Temporary authenticated preview for the integrated Svelte frontend.
-    Route::view('/svelte-preview', 'coffeeos')->name('svelte.preview');
+    Route::view('/svelte-preview', 'coffeeos')->name('svelte.preview');\n    Route::get('/coffeeos-products', [CoffeeOSProductController::class, 'index']);\n    Route::post('/coffeeos-products', [CoffeeOSProductController::class, 'store']);\n    Route::post('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'update']);\n    Route::delete('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'destroy']);
 
     //admin-dashboard
 
