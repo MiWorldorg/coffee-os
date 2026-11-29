@@ -4,15 +4,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
     libonig-dev \
-    libsqlite3-dev \
     libxml2-dev \
     libzip-dev \
     && docker-php-ext-install -j"$(nproc)" \
         bcmath \
         mbstring \
         pdo_mysql \
-        pdo_sqlite \
-        sqlite3 \
         xml \
         zip \
     && rm -rf /var/lib/apt/lists/*
