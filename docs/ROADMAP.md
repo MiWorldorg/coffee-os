@@ -79,7 +79,8 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - [x] Make the Svelte workspace the authenticated admin dashboard entry point.
 - [x] Add CI for frontend builds, Composer validation, PHP syntax, route registration, migrations, and automated tests.
 - [x] Replace the Laravel starter README with CoffeeOS setup and deployment guidance.
-- [ ] Pass CI and resolve all build, migration, and automated-test failures.
+- [x] Pass CI: final branch checks passed with reproducible npm ci, production build, Composer validation, PHP syntax, route registration, SQLite migrations, and automated tests.
+- [ ] Complete MySQL staging migration and resolve any environment-specific issues.
 - [ ] Complete MySQL staging migration and data reconciliation.
 - [ ] Verify POS, inventory concurrency, analytics/currency, settings, authorization, CSRF, and browser workflows.
 - [ ] Complete accessibility, security, backup/restore, and deployment checks.
