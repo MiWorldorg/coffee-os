@@ -4,7 +4,6 @@ module.exports = {
         "./resources/**/*.blade.php",
         "./resources/**/*.js",
         "./resources/**/*.svelte",
-        "./resources/**/*.vue",
     ],
     theme: {
         extend: {
