@@ -29,7 +29,7 @@ async function setOrderStatus(order,status){try{await request("/admin/coffeeos-o
 async function loadInventory(){loading=true;error="";try{const [stock,history]=await Promise.all([request("/admin/coffeeos-inventory"),request("/admin/coffeeos-inventory/movements")]);let page=1,last=stock.last_page||1,all=stock.data||[];while(page<last){page++;const next=await request("/admin/coffeeos-inventory?page="+page);all=all.concat(next.data||[])}inventory=all;movements=history.data||[]}catch(e){error=e.message}finally{loading=false}}
 async function adjustStock(){if(!stockProduct||!stockQty)return;stockSaving=true;error="";try{await request("/admin/coffeeos-inventory/"+stockProduct.id+"/adjust",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:stockType,quantity:Number(stockQty),reason:stockReason})});notice="Stock updated for "+stockProduct.name+".";stockProduct=null;stockQty="1";stockReason="";await loadInventory();await loadProducts()}catch(e){error=e.message}finally{stockSaving=false}}
 function navigate(label){active=label;menu=false;error="";notice="";if(label==="Products"||label==="Point of sale")loadProducts();if(label==="Orders")loadOrders(1);if(label==="Inventory")loadInventory();if(label==="Analytics")loadAnalytics();if(label==="Settings")loadSettings()}
-$effect(()=>{loadSummary()});
+$effect(()=>{loadSummary();loadSettings()});
 </script>
 <svelte:head><title>CoffeeOS</title></svelte:head>
 <div class="co-shell">
