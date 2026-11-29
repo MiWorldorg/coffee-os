@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\Customer\AdminCustomerController;
 use App\Http\Controllers\Admin\Sales\AdminSalesController;
 use App\Http\Controllers\Admin\Product\CoffeeOSProductController;
 use App\Http\Controllers\Admin\Order\CoffeeOSOrderController;
+use App\Http\Controllers\Admin\Inventory\CoffeeOSInventoryController;
 
 use App\Http\Controllers\Admin\Analytic\AdminAnalyticController;
 use Illuminate\Support\Facades\Route;
@@ -38,6 +39,9 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
     Route::get('/coffeeos-orders', [CoffeeOSOrderController::class, 'index']);
     Route::post('/coffeeos-orders', [CoffeeOSOrderController::class, 'store']);
     Route::patch('/coffeeos-orders/{order}/status', [CoffeeOSOrderController::class, 'updateStatus']);
+    Route::get('/coffeeos-inventory', [CoffeeOSInventoryController::class, 'index']);
+    Route::get('/coffeeos-inventory/movements', [CoffeeOSInventoryController::class, 'movements']);
+    Route::post('/coffeeos-inventory/{product}/adjust', [CoffeeOSInventoryController::class, 'adjust']);
 
     //admin-dashboard
 
