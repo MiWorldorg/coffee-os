@@ -35,7 +35,7 @@ class CoffeeOSAnalyticsController extends Controller
         $daily = [];
 
         foreach ($orders as $order) {
-            $date = $order->created_at->toDateString();
+            $date = $range === '12m'\n                ? $order->created_at->copy()->startOfMonth()->toDateString()\n                : $order->created_at->toDateString();
             $daily[$date] ??= ['date' => $date, 'revenue' => 0, 'orders' => 0];
             $daily[$date]['revenue'] += (float) $order->total_price / 100;
             $daily[$date]['orders']++;
