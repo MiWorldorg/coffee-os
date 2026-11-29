@@ -83,7 +83,7 @@ $effect(()=>{loadSummary()});
 <tr><td>{p.name}</td><td><strong>{p.stock_quantity}</strong></td><td>{p.low_stock_threshold}</td><td><span class:co-done={Number(p.stock_quantity)>Number(p.low_stock_threshold)} class="co-status">{Number(p.stock_quantity)<=Number(p.low_stock_threshold)?"Low stock":"In stock"}</span></td><td><button class="co-text-button" onclick={()=>{stockProduct=p;stockType="received";stockQty="1";stockReason=""}}>Adjust stock</button></td></tr>
 {/each}</tbody></table></div>{#if inventory.length===0}<p class="co-empty">No products to track. Add products first.</p>{/if}</section>
 <section class="co-panel co-orders"><div class="co-section-heading"><h2>Recent stock movements</h2></div><div class="co-table-wrap"><table><thead><tr><th>Product</th><th>Movement</th><th>Change</th><th>Before → After</th><th>Reason</th><th>Date</th></tr></thead><tbody>
-{#each movements as m}<tr><td>{m.product?.name||"Deleted product"}</td><td>{m.type}</td><td>{m.quantity_change>0?"+":""}{m.quantity_change}</td><td>{m.quantity_before} → {m.quantity_after}</td><td>{m.reason||"—"}</td><td>{m.created_at?new Date(m.created_at).toLocaleString():"—"}</td></tr>{/each}
+{#each movements as m}<tr><td>{m.product?.name||m.product_name||"Deleted product"}</td><td>{m.type}</td><td>{m.quantity_change>0?"+":""}{m.quantity_change}</td><td>{m.quantity_before} → {m.quantity_after}</td><td>{m.reason||"—"}</td><td>{m.created_at?new Date(m.created_at).toLocaleString():"—"}</td></tr>{/each}
 </tbody></table></div>{#if movements.length===0}<p class="co-empty">No stock movements recorded yet.</p>{/if}</section>
 {/if}
 {:else}
