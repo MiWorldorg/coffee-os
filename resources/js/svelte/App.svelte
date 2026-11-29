@@ -35,7 +35,7 @@ $effect(()=>{loadSummary();loadSettings()});
 <div class="co-shell">
 <aside class:co-open={menu} class="co-sidebar">
 <a class="co-brand" href="/admin/svelte-preview"><span class="co-logo">☕</span><span><strong>CoffeeOS</strong><small>SHOP MANAGEMENT</small></span></a>
-<div class="co-shop"><span class="co-shop-logo">B</span><span><strong>Bean & Bloom</strong><small>Downtown café</small></span></div>
+<div class="co-shop"><span class="co-shop-logo">B</span><span><strong>{businessName}</strong><small>Downtown café</small></span></div>
 <p class="co-label">WORKSPACE</p>
 {#each links as link}<button class:co-active={active===link[1]} class="co-link" onclick={()=>navigate(link[1])}><span>{link[0]}</span>{link[1]}</button>{/each}
 <div class="co-sidebar-bottom"><button class="co-link" onclick={()=>navigate("Settings")}>⚙ Settings</button><div class="co-help"><strong>CoffeeOS</strong><p>Workspace preview</p></div><small>Admin · Administrator</small></div>
