@@ -38,4 +38,4 @@ This branch is not declared production-ready. The following require a green CI r
 - Prepare release notes and a version tag only after explicit release sign-off.
 
 ## Verification status
-GitHub Actions run #14 completed successfully on the branch head for frontend installation/build, Composer validation, PHP syntax, route registration, SQLite migrations, and automated tests. No local runtime, MySQL staging, or browser end-to-end verification is claimed by this document.
+GitHub Actions run #19 passed on the final branch head. The reproducible `npm ci` install and production build, Composer validation/install, PHP syntax checks, Laravel route registration, SQLite migrations, and automated tests all completed successfully. No local runtime, MySQL staging, or browser end-to-end verification is claimed by this document.
