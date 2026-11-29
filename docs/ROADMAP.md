@@ -41,31 +41,36 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 
 **Status:** Initial design-system shell is implemented on `feat/phase-3-design-system`. The dashboard is illustrative and intentionally not connected to live business data.
 
-### Phase 4 — Dashboard and product catalog
+### Phase 4 — Dashboard data
 - [x] Add a Laravel-backed dashboard summary endpoint.
-- [x] Migrate the product catalog to Svelte with create, update, delete, search, and image upload.
-- [ ] Verify existing authentication and authorization behavior in a running environment.
-- Exit criteria: dashboard and product workflows verified against the existing database.
+- [x] Connect dashboard KPIs to persisted data.
+- [ ] Verify dashboard metrics and existing authentication in a running environment.
+- Exit criteria: dashboard metrics verified against business records.
 
-### Phase 5 — POS and order management
-- [x] Add a POS cart, quantity controls, and server-side order creation.
+### Phase 5 — Product catalog
+- [x] Migrate product listing, search, create, update, delete, and image upload to Svelte.
+- [ ] Verify product CRUD, storage URLs, and validation in a running environment.
+- Exit criteria: product catalog verified against the existing database.
+
+### Phase 6 — POS and order management
+- [x] Add POS catalog selection, cart quantities, and server-side order creation.
 - [x] Add order item snapshots, order history, pagination, and status updates.
 - [ ] Verify order totals, currency conventions, and end-to-end checkout.
 - Exit criteria: verified order lifecycle and sales history.
 
-### Phase 6 — Inventory management
+### Phase 7 — Inventory management
 - [x] Add product stock quantities and low-stock thresholds.
 - [x] Add stock movement history and adjustment workflows.
 - [x] Deduct stock atomically during POS checkout and reject insufficient stock.
 - [ ] Verify migrations, concurrency behavior, and stock/order reconciliation.
 - Exit criteria: inventory movements reconcile with POS orders.
 
-### Phase 7 — Analytics, settings, and Vue retirement
+### Phase 8 — Analytics, settings, and Vue retirement
 - Complete reports and settings.
 - Migrate remaining Vue screens and remove Vue dependencies only after confirming no remaining references.
 - Exit criteria: Svelte is the sole application frontend and regression checks pass.
 
-### Phase 8 — Release readiness
+### Phase 9 — Release readiness
 - Complete security, accessibility, performance, backup, deployment, and documentation checks.
 - Prepare release notes, demo data, and v1.0.0.
 - Exit criteria: repeatable production deployment and documented release.
