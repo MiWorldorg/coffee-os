@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin\Order;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Order;
 use App\Models\Admin\Product;
+use App\Models\Admin\StockMovement;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CoffeeOSOrderController extends Controller
 {
@@ -28,18 +30,40 @@ class CoffeeOSOrderController extends Controller
         ]);
 
         $order = DB::transaction(function () use ($validated, $request) {
-            $products = Product::whereIn('id', collect($validated['items'])->pluck('product_id'))
-                ->get()
-                ->keyBy('id');
+            $ids = collect($validated['items'])->pluck('product_id')->sort()->values();
+            $products = Product::whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get()->keyBy('id');
 
-            $items = collect($validated['items'])->map(function ($item) use ($products) {
+            $items = collect($validated['items'])->map(function ($item) use ($products, $request) {
                 $product = $products->get($item['product_id']);
+                $quantity = (int) $item['quantity'];
+                $before = (int) $product->stock_quantity;
+
+                if ($before < $quantity) {
+                    throw ValidationException::withMessages([
+                        'items' => ["Insufficient stock for {$product->name}. Available: {$before}."],
+                    ]);
+                }
+
+                $after = $before - $quantity;
+                $product->stock_quantity = $after;
+                $product->save();
+
+                StockMovement::create([
+                    'product_id' => $product->id,
+                    'user_id' => $request->user()->id,
+                    'type' => 'sale',
+                    'quantity_change' => -$quantity,
+                    'quantity_before' => $before,
+                    'quantity_after' => $after,
+                    'reason' => 'Order checkout',
+                ]);
+
                 return [
                     'product_id' => $product->id,
                     'name' => $product->name,
                     'unit_price' => (float) $product->price,
-                    'quantity' => (int) $item['quantity'],
-                    'line_total' => round((float) $product->price * (int) $item['quantity'], 2),
+                    'quantity' => $quantity,
+                    'line_total' => round((float) $product->price * $quantity, 2),
                 ];
             })->values();
 
