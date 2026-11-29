@@ -11,6 +11,8 @@ use App\Http\Controllers\Admin\Sales\AdminSalesController;
 use App\Http\Controllers\Admin\Product\CoffeeOSProductController;
 use App\Http\Controllers\Admin\Order\CoffeeOSOrderController;
 use App\Http\Controllers\Admin\Inventory\CoffeeOSInventoryController;
+use App\Http\Controllers\Admin\Analytics\CoffeeOSAnalyticsController;
+use App\Http\Controllers\Admin\Settings\CoffeeOSSettingsController;
 
 use App\Http\Controllers\Admin\Analytic\AdminAnalyticController;
 use Illuminate\Support\Facades\Route;
