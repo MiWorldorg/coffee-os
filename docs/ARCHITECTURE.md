@@ -13,7 +13,7 @@ CoffeeOS uses one Laravel application with an integrated Svelte frontend. It is 
 
 ## Frontend integration status
 
- The Svelte workspace is served from the authenticated admin dashboard route (`/admin`) using `resources/views/coffeeos.blade.php`. It loads `resources/js/coffeeos.js` and `resources/js/app.css`; the Svelte root component is `resources/js/svelte/App.svelte`. The default Laravel auth shell retains a small Bootstrap/Axios entry point for legacy authentication pages. Vue has been removed from the active Vite configuration, package manifest, and frontend source tree. Tailwind scans Blade, JavaScript, and Svelte files.
+The Svelte workspace is served from the authenticated admin dashboard route (`/admin`) using `resources/views/coffeeos.blade.php`. It loads `resources/js/coffeeos.js` and `resources/js/app.css`; the Svelte root component is `resources/js/svelte/App.svelte`. The default Laravel auth shell retains a small Bootstrap/Axios entry point for legacy authentication pages. Vue has been removed from the active Vite configuration, package manifest, and frontend source tree. Older server-rendered Blade pages remain available as compatibility routes and may still use Alpine.js; they are not Vue applications. Tailwind scans Blade, JavaScript, and Svelte files.
 
 ## Request flow
 
