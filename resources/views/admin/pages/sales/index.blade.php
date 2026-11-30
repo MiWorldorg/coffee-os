@@ -3,7 +3,7 @@
 @section('main')
     <div class="flex flex-col flex-1 py-4  pt-10">
         <h1 class="font-black text-4xl dark:text-amber-200">
-            لیست فروش
+            Sales
         </h1>
         <main class="h-full pb-16 overflow-y-auto p-50  pt-10">
             <div class="shadow-lg rounded-lg overflow-hidden mx-4 md:mx-10">
@@ -11,15 +11,15 @@
                 <table class="w-full table-fixed mb-6">
                     <thead>
                         <tr class="bg-grey-600 ">
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center font-peyda">
-                                ایدی</th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center "> کد محصول
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center ">
+                                ID</th>
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center "> Product ID
                             </th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center "> تعداد
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center "> Quantity
                             </th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center"> تاریخ فروش
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center"> Sale Date
                             </th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center">حذف</th>
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center">Delete</th>
 
                         </tr>
                     </thead>
@@ -39,7 +39,7 @@
                                         @method('delete')
                                         <button type="submit"
                                             class="deleteButton hover:text-red-500 bg-slate-900 border-slate-900 hover:border-x-red-500 hover:shadow-red-500 hover:shadow-lg border-solid border-2 p-2 rounded-lg hover:bg-slate-700"
-                                            id="deleteButton">حذف</button>
+                                            id="deleteButton">Delete</button>
                                     </form>
                                 </td>
 

@@ -51,6 +51,8 @@ services:
       - coffeeos_node_modules:/var/www/html/node_modules
     ports:
       - "5173:5173"
+    environment:
+      COFFEEOS_APP_URL: http://localhost:8000
     command: npm run dev -- --host 0.0.0.0
 
 volumes:

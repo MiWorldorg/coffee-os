@@ -42,7 +42,7 @@ The CoffeeOS command runner will:
 - Run database migrations and create the public storage link.
 - Start Laravel and the Vite development server.
 
-Open [http://localhost:8000](http://localhost:8000). The authenticated Svelte workspace is at [http://localhost:8000/admin](http://localhost:8000/admin).
+Open [http://localhost:8000](http://localhost:8000) to sign in; after authentication, CoffeeOS opens the admin dashboard at `/admin`. The Vite development server runs on port `5173` for frontend assets and redirects its root page to the application.
 
 ### CoffeeOS command runner
 

@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\Settings\CoffeeOSSettingsController;
 
 use App\Http\Controllers\Admin\Analytic\AdminAnalyticController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +28,14 @@ use Illuminate\Support\Facades\Route;
 |
 */
 //->middleware(["auth","admin"])
+
+Route::get('/', function () {
+    if (Auth::check() && Auth::user()->type === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect()->route('loginForm');
+})->name('root');
 
 Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
@@ -117,7 +126,7 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
 
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::redirect('/home', '/admin')->middleware('auth')->name('home');
 
 
 require __DIR__ . '/auth.php';
