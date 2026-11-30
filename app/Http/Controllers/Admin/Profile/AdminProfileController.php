@@ -34,10 +34,10 @@ class AdminProfileController extends Controller
             $user->username = $request['username'];
             $user->password = Hash::make( $request['password']);
             $user->save();
-            return to_route("admin.profile.index")->with('message','اطلاعات کاربر با موفقیت تغیر کرد');
+            return to_route("admin.profile.index")->with('message','Your profile was updated successfully.');
 
         }else{
-            return to_route("admin.profile.index")->with('message','مشکلی به وجود امده دباره تلاش کنید');        }
+            return to_route("admin.profile.index")->with('message','Something went wrong. Please try again.');        }
     }
 
 }

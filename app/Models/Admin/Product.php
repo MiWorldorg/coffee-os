@@ -14,6 +14,8 @@ class Product extends Model
         'name',
         'description',
         'price',
+        'stock_quantity',
+        'low_stock_threshold',
         'image_location'
     ];
 

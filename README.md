@@ -1,66 +1,88 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CoffeeOS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+CoffeeOS is an open-source café and coffee-shop management application. It uses Laravel for server-side routing, authentication, authorization, validation, business logic, and persistence, with an integrated Svelte 5 and Tailwind CSS frontend.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3 runtime (Docker development environment)
+- Laravel 9
+- Svelte 5
+- Tailwind CSS 3
+- Vite 5
+- MySQL 8 for local development and intended production database
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features in progress
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Dashboard overview
+- Product catalog management
+- Point of sale and order management
+- Inventory levels and stock movements
+- Sales analytics
+- Business settings
 
-## Learning Laravel
+This project is under active revival. See [the roadmap](docs/ROADMAP.md) for phase status and [the architecture notes](docs/ARCHITECTURE.md) for implementation decisions.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Local development with Docker (recommended)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Docker is the standard local development environment. It isolates PHP 8.3, Composer, Node.js 20, and MySQL from tools installed for your other projects. Only Docker Engine/Desktop and Docker Compose v2 are required.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Clone the repository, enter its directory, and run:
 
-## Laravel Sponsors
+```bash
+./coffee setup
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+The CoffeeOS command runner will:
+- Create `.env` from `.env.example` if needed.
+- Build the project PHP 8.3 image.
+- Install Composer dependencies in a persistent Docker volume.
+- Generate an application key only when one is not already configured.
+- Install npm dependencies using Node.js 20.
+- Start MySQL and wait for its health check.
+- Run database migrations and create the public storage link.
+- Start Laravel and the Vite development server.
 
-### Premium Partners
+Open [http://localhost:8000](http://localhost:8000) to sign in; after authentication, CoffeeOS opens the admin dashboard at `/admin`. The Vite development server runs on port `5173` for frontend assets and redirects its root page to the application.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+### CoffeeOS command runner
 
-## Contributing
+Use `./coffee help` to see all commands.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Command | Description |
+|---|---|
+| `./coffee setup` | First-time setup and start |
+| `./coffee start` | Start all services |
+| `./coffee stop` | Stop services without deleting data |
+| `./coffee restart` | Restart app and frontend |
+| `./coffee status` | Show service status |
+| `./coffee logs` | Follow app and frontend logs |
+| `./coffee shell` | Open a shell in the PHP container |
+| `./coffee migrate` | Run database migrations |
+| `./coffee artisan <args>` | Run an Artisan command |
+| `./coffee composer <args>` | Run Composer in PHP 8.3 |
+| `./coffee npm <args>` | Run npm in Node.js 20 |
+| `./coffee build` | Build production frontend assets |
+| `./coffee test` | Run Laravel tests |
+| `./coffee reset` | Destructively remove containers and all named volumes (asks for confirmation) |
 
-## Code of Conduct
+See [the complete Docker setup guide](docs/DOCKER-SETUP.md) for service details, database connections, persistence, and troubleshooting.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Local development without Docker
 
-## Security Vulnerabilities
+A native workflow is still possible if you maintain compatible local PHP, Composer, Node.js, and MySQL installations. Use a PHP version compatible with the locked Composer dependencies. Docker is recommended to keep project toolchains isolated.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Production build
+
+```bash
+./coffee build
+```
+
+Production deployment still requires a separately configured production runtime, secure environment variables, HTTPS, persistent storage, database backups, and release verification. The local Compose stack is not intended to be deployed unchanged as a production stack.
+
+## Verification
+
+GitHub Actions runs the frontend production build, Composer validation, PHP syntax checks, Laravel route registration, database migrations against SQLite, and the existing automated tests. The Docker configuration and command runner are committed but still require first-run validation on a developer machine. MySQL-specific staging verification and full POS, inventory, authorization, and browser end-to-end checks remain release sign-off items.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT. See [LICENSE](LICENSE) if present in this repository.

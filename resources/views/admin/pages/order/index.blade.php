@@ -18,12 +18,12 @@
                                     @if ($order->status == 0)
                                         <button>
                                             <a class="text-red-600"
-                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> تایید نشده</a>
+                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> Pending</a>
                                         </button>
                                     @elseif($order->status == 1)
                                         <button>
                                             <a class="text-green-500"
-                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> تایید شده</a>
+                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> Completed</a>
                                         </button>
                                     @endif
                                 </td>
@@ -33,7 +33,7 @@
                                         action="{{ route('admin.order.destroy', $order->id) }}" method="POST">
                                         @csrf
                                         @method('delete')
-                                        <button type="submit" class="deleteButton" id="deleteButton">حذف</button>
+                                        <button type="submit" class="deleteButton" id="deleteButton">Delete</button>
                                     </form>
                                 </td>
 
@@ -45,7 +45,7 @@
 
     <div class="w-full mb-8 overflow-hidden rounded-2xl shadow-xs pt-10">
         <h1 class="font-black text-4xl dark:text-amber-200">
-            لیست سفارشات
+            Orders
         </h1>
         <main class="h-full pb-16 overflow-y-auto p-50  pt-10">
             <div
@@ -55,10 +55,10 @@
 
                     <tr
                         class="text-xs font-semibold text-center text-gray-500  border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
-                        <th class="px-4 py-3">نام خریدار</th>
-                        <th class="px-4 py-3">مبلغ</th>
-                        <th class="px-4 py-3">وضعیت</th>
-                        <th class="px-4 py-3">تاریخ</th>
+                        <th class="px-4 py-3">Customer</th>
+                        <th class="px-4 py-3">Amount</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3">Date</th>
                     </tr>
 
                     @foreach ($orders as $order)
@@ -79,14 +79,14 @@
                                         <a href="{{ route('admin.order.changeStatus', $order->id) }}">
                                             <span
                                                 class="px-2 py-1 font-semibold leading-tight bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                                                تایید شده
+                                                Completed
                                             </span>
                                         </a>
                                     @elseif($order->status == 1)
                                         <a href="{{ route('admin.order.changeStatus', $order->id) }}">
                                             <span
                                                 class="px-2 py-1 font-semibold leading-tight  bg-green-100 rounded-full dark:bg-red-700 dark:text-green-100">
-                                                تایید نشده
+                                                Pending
                                             </span>
                                         </a>
                                     @endif
