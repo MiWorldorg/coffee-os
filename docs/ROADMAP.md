@@ -88,7 +88,7 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - [x] Add feature tests for analytics revenue, currency selection, business settings, and range validation.
 - [ ] Pass CI on the stabilized branch head, including the new feature tests.
 - [ ] Complete MySQL staging migration and data reconciliation.
-- [ ] Upgrade Laravel 9 and its dependency set to a currently security-supported Laravel release, after compatibility review of the Jalali date package and existing authentication.
+- [ ] Upgrade Laravel 9 to Laravel 13 in dedicated follow-up issue [#19](https://github.com/MiWorldorg/coffee-os/issues/19), including dependency compatibility and runtime migration.
 - [ ] Verify POS, inventory concurrency, analytics/currency, settings, authorization, CSRF, and browser workflows.
 - [ ] Complete accessibility, security, backup/restore, and deployment checks.
 - [ ] Prepare release notes and a version tag only after sign-off.
