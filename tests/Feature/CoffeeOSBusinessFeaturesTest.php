@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Admin\CoffeeOSSetting;
 use App\Models\Admin\Order;
 use App\Models\Admin\Product;
-
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
