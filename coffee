@@ -149,7 +149,7 @@ case "$command" in
     printf 'Starting isolated MySQL test database...\n'
     "${COMPOSE[@]}" up -d --wait test-db
     cleanup_test_db() {
-      "${COMPOSE[@]}" rm -sf test-db >/dev/null 2>&1 || true
+      "${COMPOSE[@]}" rm -sfv test-db >/dev/null 2>&1 || true
     }
     trap cleanup_test_db EXIT
     printf 'Running tests against disposable coffeeos_test database...\n'
