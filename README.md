@@ -44,6 +44,17 @@ The CoffeeOS command runner will:
 
 Open [http://localhost:8000](http://localhost:8000) to sign in; after authentication, CoffeeOS opens the admin dashboard at `/admin`. The Vite development server runs on port `5173` for frontend assets and redirects its root page to the application.
 
+### Create the first administrator
+
+A fresh installation does not include a default administrator or shared password. After `./coffee setup` has completed, run:
+
+```bash
+./coffee artisan coffeeos:make-admin
+```
+
+Follow the prompts to create an administrator. The command asks for a phone number and a password (minimum 12 characters); passwords are entered interactively and are never printed. Sign in at `http://localhost:8000/auth/loginForm` using that phone number and password. If the phone number already belongs to a non-admin account, the command requires explicit confirmation before promoting it.
+
+
 ### CoffeeOS command runner
 
 Use `./coffee help` to see all commands.
