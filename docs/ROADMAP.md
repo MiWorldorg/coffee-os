@@ -72,7 +72,8 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - [x] Correct top-product revenue aggregation to use the stored major-unit line totals.
 - [x] Return the configured business currency from the analytics API.
 - [x] Add a Svelte business-settings form and route the existing Customers navigation to its working legacy module.
-- [x] Add feature tests for analytics calculations, currency, settings persistence, and invalid reporting ranges.
+- [x] Add feature tests for analytics calculations, currency, settings persistence, invalid reporting ranges, decimal POS prices, stock deduction, and insufficient-stock rollback.
+- [x] Convert MySQL product prices to `DECIMAL(12,2)` so fractional prices are preserved; retain legacy whole-unit values and normalize legacy null prices.
 - [ ] Verify reporting against reconciled production-like order records and confirm historical currency conventions.
 - Exit criteria: analytics and settings behavior is verified against agreed business rules.
 
