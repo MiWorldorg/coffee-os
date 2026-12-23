@@ -11,7 +11,7 @@ CoffeeOS is an open-source café and coffee-shop management application. It uses
 - Vite 5
 - MySQL 8 for local development and intended production database
 
-## Features in progress
+## Features
 
 - Dashboard overview
 - Product catalog management
@@ -83,6 +83,10 @@ Production deployment still requires a separately configured production runtime,
 
 GitHub Actions runs the frontend production build, Composer validation, PHP syntax checks, Laravel route registration, database migrations against SQLite, and the existing automated tests. The Docker configuration and command runner are committed but still require first-run validation on a developer machine. MySQL-specific staging verification and full POS, inventory, authorization, and browser end-to-end checks remain release sign-off items.
 
+## Project status
+
+CoffeeOS is in active development. The core dashboard, product catalog, point of sale, order management, inventory, analytics, and business settings are implemented. The project is not yet a production-certified release; see the roadmap and release-readiness notes for outstanding verification work.
+
 ## License
 
-MIT. See [LICENSE](LICENSE) if present in this repository.
+MIT. See [LICENSE](LICENSE).
