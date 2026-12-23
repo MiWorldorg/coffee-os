@@ -94,7 +94,7 @@ case "$command" in
   start|up)
     require_docker
     ensure_env
-    "${COMPOSE[@]}" up -d --wait
+    "${COMPOSE[@]}" up -d --wait db app frontend
     printf 'CoffeeOS is running: http://localhost:8000\n'
     ;;
   stop|down)
