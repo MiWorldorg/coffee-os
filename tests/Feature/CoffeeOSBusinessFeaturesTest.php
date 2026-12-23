@@ -167,6 +167,55 @@ class CoffeeOSBusinessFeaturesTest extends TestCase
         ]);
     }
 
+    public function test_inventory_adjustments_record_auditable_stock_movements(): void
+    {
+        $admin = $this->administrator();
+        $product = Product::create([
+            'name' => 'Cold Brew',
+            'price' => 5.25,
+            'stock_quantity' => 2,
+            'low_stock_threshold' => 3,
+        ]);
+
+        $this->actingAs($admin)
+            ->postJson('/admin/coffeeos-inventory/' . $product->id . '/adjust', [
+                'type' => 'received',
+                'quantity' => 4,
+                'reason' => 'Opening stock',
+            ])
+            ->assertCreated()
+            ->assertJsonPath('data.quantity_before', 2)
+            ->assertJsonPath('data.quantity_after', 6);
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'stock_quantity' => 6,
+        ]);
+        $this->assertDatabaseHas('stock_movements', [
+            'product_id' => $product->id,
+            'type' => 'received',
+            'quantity_change' => 4,
+            'quantity_before' => 2,
+            'quantity_after' => 6,
+            'reason' => 'Opening stock',
+        ]);
+
+        $this->actingAs($admin)
+            ->postJson('/admin/coffeeos-inventory/' . $product->id . '/adjust', [
+                'type' => 'used',
+                'quantity' => 7,
+                'reason' => 'Invalid overdraw',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('quantity');
+
+        $this->assertDatabaseHas('products', [
+            'id' => $product->id,
+            'stock_quantity' => 6,
+        ]);
+        $this->assertDatabaseCount('stock_movements', 1);
+    }
+
     public function test_analytics_rejects_an_unsupported_reporting_range(): void
     {
         $admin = $this->administrator();
