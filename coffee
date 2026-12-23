@@ -146,21 +146,21 @@ case "$command" in
     ;;
   test)
     require_docker
-    printf 'Starting isolated MySQL test database...\\n'
+    printf 'Starting isolated MySQL test database...\n'
     "${COMPOSE[@]}" up -d --wait test-db
     cleanup_test_db() {
       "${COMPOSE[@]}" rm -sf test-db >/dev/null 2>&1 || true
     }
     trap cleanup_test_db EXIT
-    printf 'Running tests against disposable coffeeos_test database...\\n'
-    "${COMPOSE[@]}" run --rm --no-deps \\
-      -e APP_ENV=testing \\
-      -e DB_CONNECTION=mysql \\
-      -e DB_HOST=test-db \\
-      -e DB_PORT=3306 \\
-      -e DB_DATABASE=coffeeos_test \\
-      -e DB_USERNAME=coffeeos_test \\
-      -e DB_PASSWORD=coffeeos_test_password \\
+    printf 'Running tests against disposable coffeeos_test database...\n'
+    "${COMPOSE[@]}" run --rm --no-deps \
+      -e APP_ENV=testing \
+      -e DB_CONNECTION=mysql \
+      -e DB_HOST=test-db \
+      -e DB_PORT=3306 \
+      -e DB_DATABASE=coffeeos_test \
+      -e DB_USERNAME=coffeeos_test \
+      -e DB_PASSWORD=coffeeos_test_password \
       app php artisan test
     ;;
   reset)
