@@ -69,19 +69,26 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - [x] Add order-based analytics for revenue, order count, average order value, units sold, daily/monthly trend, and top products.
 - [x] Add persisted business name, currency, timezone, and receipt-footer settings.
 - [x] Add protected Laravel APIs and Svelte screens for analytics and settings.
-- [ ] Verify reporting against reconciled order records and confirm the currency convention.
+- [x] Correct top-product revenue aggregation to use the stored major-unit line totals.
+- [x] Return the configured business currency from the analytics API.
+- [x] Add a Svelte business-settings form and route the existing Customers navigation to its working legacy module.
+- [x] Add feature tests for analytics calculations, currency, settings persistence, and invalid reporting ranges.
+- [ ] Verify reporting against reconciled production-like order records and confirm historical currency conventions.
 - Exit criteria: analytics and settings behavior is verified against agreed business rules.
 
-**Status:** Analytics and settings implementation is on `feat/phase-8-analytics-settings`.
+**Status:** Core analytics and settings implementation is complete; automated feature coverage has been added. MySQL staging and historical-data reconciliation remain open.
 
 ### Phase 9 — Verification and release readiness
 - [x] Audit frontend references; remove the unused Vue app, example component, Vite plugin, and dependencies.
 - [x] Make the Svelte workspace the authenticated admin dashboard entry point.
 - [x] Add CI for frontend builds, Composer validation, PHP syntax, route registration, migrations, and automated tests.
 - [x] Replace the Laravel starter README with CoffeeOS setup and deployment guidance.
-- [x] Pass CI: final branch checks passed with reproducible npm ci, production build, Composer validation, PHP syntax, route registration, SQLite migrations, and automated tests.
-- [ ] Complete MySQL staging migration and resolve any environment-specific issues.
+- [x] Add the declared MIT license file.
+- [x] Synchronize the phase branch with the latest `master` history.
+- [x] Add feature tests for analytics revenue, currency selection, business settings, and range validation.
+- [ ] Pass CI on the stabilized branch head, including the new feature tests.
 - [ ] Complete MySQL staging migration and data reconciliation.
+- [ ] Upgrade Laravel 9 and its dependency set to a currently security-supported Laravel release, after compatibility review of the Jalali date package and existing authentication.
 - [ ] Verify POS, inventory concurrency, analytics/currency, settings, authorization, CSRF, and browser workflows.
 - [ ] Complete accessibility, security, backup/restore, and deployment checks.
 - [ ] Prepare release notes and a version tag only after sign-off.
@@ -94,7 +101,7 @@ CoffeeOS is being revived as a Laravel application with an integrated Svelte 5 a
 - Repository: `MiWorldorg/coffee-os`
 - Default branch: `master`
 - Phases 1–8: implementation branches and documentation are available; changes remain subject to the stacked pull-request review sequence.
-- Phase 9: release-readiness implementation is on `chore/phase-9-release-readiness`.
+- Phase 9: release-readiness and stabilization implementation is on `chore/phase-9-release-readiness`; PR #18 remains a draft and unmerged.
 - Vue application code and dependencies have been removed from the active frontend toolchain.
 - Automated verification is being introduced; production readiness is not claimed until CI and MySQL staging checks pass.
 
