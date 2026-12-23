@@ -23,7 +23,7 @@ function openEdit(p){editing=p;name=p.name;price=String(p.price);description=p.d
 async function saveProduct(){saving=true;error="";const fd=new FormData();fd.append("name",name);fd.append("price",price);fd.append("description",description);if(image)fd.append("image",image);if(editing)fd.append("_method","PUT");try{await request(editing?"/admin/coffeeos-products/"+editing.id:"/admin/coffeeos-products",{method:"POST",body:fd});modal=false;notice="Product saved.";await loadProducts();await loadSummary()}catch(e){error=e.message}finally{saving=false}}
 async function deleteProduct(p){if(!confirm("Delete "+p.name+"?"))return;try{await request("/admin/coffeeos-products/"+p.id,{method:"DELETE"});notice="Product deleted.";await loadProducts();await loadSummary()}catch(e){error=e.message}}
 function addToCart(p){const found=cart.find(item=>item.id===p.id);if((found?.quantity||0)>=Number(p.stock_quantity||0)){error="Not enough stock for "+p.name+".";return}error="";if(found){cart=cart.map(item=>item.id===p.id?{...item,quantity:item.quantity+1}:item)}else{cart=[...cart,{id:p.id,name:p.name,price:Number(p.price),quantity:1,available:Number(p.stock_quantity||0)}]}}
-function changeQuantity(id,delta){cart=cart.map(item=>item.id===id?{...item,quantity:item.quantity+delta}:item).filter(item=>item.quantity>0)}
+function changeQuantity(id,delta){const current=cart.find(item=>item.id===id);if(!current)return;if(delta>0&&current.quantity>=current.available){error="Not enough stock for "+current.name+".";return}error="";cart=cart.map(item=>item.id===id?{...item,quantity:item.quantity+delta}:item).filter(item=>item.quantity>0)}
 async function submitOrder(){if(!cart.length)return;submitting=true;error="";try{const d=await request("/admin/coffeeos-orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(item=>({product_id:item.id,quantity:item.quantity}))})});cart=[];notice="Order #"+d.data.id+" created.";await loadSummary();await loadOrders(1);active="Orders"}catch(e){error=e.message}finally{submitting=false}}
 async function setOrderStatus(order,status){try{await request("/admin/coffeeos-orders/"+order.id+"/status",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status})});notice="Order status updated.";await loadOrders(orderPage);await loadSummary()}catch(e){error=e.message}}
 async function loadInventory(){loading=true;error="";try{const [stock,history]=await Promise.all([request("/admin/coffeeos-inventory"),request("/admin/coffeeos-inventory/movements")]);let page=1,last=stock.last_page||1,all=stock.data||[];while(page<last){page++;const next=await request("/admin/coffeeos-inventory?page="+page);all=all.concat(next.data||[])}inventory=all;movements=history.data||[]}catch(e){error=e.message}finally{loading=false}}
@@ -34,7 +34,7 @@ $effect(()=>{loadSummary();loadSettings()});
 <svelte:head><title>CoffeeOS</title></svelte:head>
 <div class="co-shell">
 <aside class:co-open={menu} class="co-sidebar">
-<a class="co-brand" href="/admin/svelte-preview"><img class="co-logo" src="/images/coffeeos-logo.png" alt="CoffeeOS logo" style="width:40px;height:40px;object-fit:cover;padding:0"><span><strong>CoffeeOS</strong><small>SHOP MANAGEMENT</small></span></a>
+<a class="co-brand" href="/admin"><img class="co-logo" src="/images/coffeeos-logo.png" alt="CoffeeOS logo" style="width:40px;height:40px;object-fit:cover;padding:0"><span><strong>CoffeeOS</strong><small>SHOP MANAGEMENT</small></span></a>
 <div class="co-shop"><img class="co-shop-logo" src="/images/coffeeos-logo.png" alt="" style="object-fit:cover"><span><strong>{businessName}</strong><small>Downtown café</small></span></div>
 <p class="co-label">WORKSPACE</p>
 {#each links as link}<button class:co-active={active===link[1]} class="co-link" onclick={()=>navigate(link[1])}><span>{link[0]}</span>{link[1]}</button>{/each}
@@ -99,6 +99,15 @@ $effect(()=>{loadSummary();loadSettings()});
 {#each movements as m}<tr><td>{m.product?.name||m.product_name||"Deleted product"}</td><td>{m.type}</td><td>{m.quantity_change>0?"+":""}{m.quantity_change}</td><td>{m.quantity_before} → {m.quantity_after}</td><td>{m.reason||"—"}</td><td>{m.created_at?new Date(m.created_at).toLocaleString():"—"}</td></tr>{/each}
 </tbody></table></div>{#if movements.length===0}<p class="co-empty">No stock movements recorded yet.</p>{/if}</section>
 {/if}
+{:else if active==="Settings"}
+<div class="co-heading"><div><small>WORKSPACE CONFIGURATION</small><h1>Business settings</h1><p>Configure the business identity, currency, timezone, and receipt footer.</p></div></div>
+<section class="co-panel co-settings">
+<label>Business name<input bind:value={businessName} maxlength="120" /></label>
+<label>Currency<select bind:value={currency}><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound Sterling</option><option value="IRR">IRR — Iranian Rial</option><option value="AED">AED — UAE Dirham</option><option value="CAD">CAD — Canadian Dollar</option><option value="AUD">AUD — Australian Dollar</option><option value="JPY">JPY — Japanese Yen</option><option value="CHF">CHF — Swiss Franc</option></select></label>
+<label>Timezone<input bind:value={timezone} placeholder="Europe/Berlin" /></label>
+<label>Receipt footer<textarea bind:value={receiptFooter} maxlength="500" placeholder="Thank you for visiting!"></textarea></label>
+<div><button class="co-primary" disabled={settingsSaving||!businessName.trim()||!currency||!timezone.trim()} onclick={saveSettings}>{settingsSaving?"Saving…":"Save business settings"}</button></div>
+</section>
 {:else}
 <div class="co-heading"><div><small>COFFEEOS WORKSPACE</small><h1>{active==="Overview"?"Dashboard":active}</h1><p>Workspace overview and management.</p></div><button class="co-primary" onclick={()=>navigate("Point of sale")}>＋ New sale</button></div>
 <div class="co-preview"> <strong>{dataLoaded?"Connected to Laravel":"Data connection"}</strong> — {dataLoaded?"Summary values loaded from the database.":"Summary data unavailable."}</div>
