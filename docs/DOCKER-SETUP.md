@@ -94,3 +94,14 @@ The Svelte workspace is protected by the existing `auth` and `admin` middleware.
 ## Production note
 
 This Compose configuration is for local development. A production deployment should use a separately reviewed production image/configuration, non-root runtime, secret management, health checks, persistent storage, TLS termination, backups, and a documented rollback procedure.
+
+
+## Running tests safely
+
+Run:
+
+```bash
+./coffee test
+```
+
+The command starts a separate, disposable MySQL 8 test container named by the Compose service `test-db`, runs the Laravel suite against the isolated `coffeeos_test` database, and removes that container afterward. It does not connect to or reset your normal `coffeeos` development database. The test database has no persistent volume; its contents are discarded when the command finishes.
