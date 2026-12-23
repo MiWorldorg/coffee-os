@@ -82,6 +82,29 @@ class CoffeeOSBusinessFeaturesTest extends TestCase
             ->assertJsonPath('data.receipt_footer', 'Thank you for visiting.');
     }
 
+    public function test_first_administrator_can_be_created_with_the_setup_command(): void
+    {
+        $this->artisan('coffeeos:make-admin', [
+            '--name' => 'Setup Administrator',
+            '--username' => 'setup-admin',
+            '--phone' => '5550001234',
+        ])
+            ->expectsQuestion('Choose a password (at least 12 characters)', 'coffeeos-test-password')
+            ->expectsQuestion('Confirm password', 'coffeeos-test-password')
+            ->expectsOutput('Administrator account created. Sign in with the phone number and password you entered.')
+            ->assertExitCode(0);
+
+        $this->assertDatabaseHas('users', [
+            'name' => 'Setup Administrator',
+            'username' => 'setup-admin',
+            'phone_number' => '5550001234',
+            'type' => 'admin',
+        ]);
+
+        $user = User::query()->where('phone_number', '5550001234')->firstOrFail();
+        $this->assertTrue(Hash::check('coffeeos-test-password', $user->password));
+    }
+
     public function test_analytics_rejects_an_unsupported_reporting_range(): void
     {
         $admin = $this->administrator();
