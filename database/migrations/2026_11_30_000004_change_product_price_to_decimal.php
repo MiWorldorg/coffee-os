@@ -10,6 +10,7 @@ return new class extends Migration
         // Product prices are expressed in major currency units (for example 4.50).
         // The original BIGINT column silently discarded fractional amounts on MySQL.
         if (DB::getDriverName() === 'mysql') {
+            DB::statement('UPDATE products SET price = 0 WHERE price IS NULL');
             DB::statement('ALTER TABLE products MODIFY price DECIMAL(12, 2) NOT NULL DEFAULT 0');
         }
         // SQLite's INTEGER affinity stores fractional numeric values as REAL, so the
