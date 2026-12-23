@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Analytics;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Order;
+use App\Models\Admin\CoffeeOSSetting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -52,7 +53,7 @@ class CoffeeOSAnalyticsController extends Controller
                     'revenue' => 0,
                 ];
                 $products[$key]['units_sold'] += $quantity;
-                $products[$key]['revenue'] += (float) ($item['line_total'] ?? 0) / 100;
+                $products[$key]['revenue'] += (float) ($item['line_total'] ?? 0);
             }
         }
 
@@ -76,7 +77,7 @@ class CoffeeOSAnalyticsController extends Controller
             'series' => $series,
             'top_products' => collect($products)->sortByDesc('units_sold')->take(8)->values(),
             'generated_at' => now()->toIso8601String(),
-            'currency' => 'USD',
+            'currency' => CoffeeOSSetting::query()->value('currency') ?? 'USD',
         ]);
     }
 }
