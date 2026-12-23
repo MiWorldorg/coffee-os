@@ -155,6 +155,7 @@ case "$command" in
     printf 'Running tests against disposable coffeeos_test database...\n'
     "${COMPOSE[@]}" run --rm --no-deps \
       -e APP_ENV=testing \
+      -e APP_CONFIG_CACHE=/tmp/coffeeos-test-config.php \
       -e DB_CONNECTION=mysql \
       -e DB_HOST=test-db \
       -e DB_PORT=3306 \
