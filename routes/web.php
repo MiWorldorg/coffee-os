@@ -15,18 +15,19 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
 | Here is where you can register web routes for your application. These
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
-|
 */
-//->middleware(["auth","admin"])
 
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
+
+//->middleware(["auth","admin"])
 Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
     //admin-dashboard
-
 
     Route::get("/", [AdminDashboardController::class, "index"])->name("admin.dashboard");
 
@@ -60,10 +61,9 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
         Route::get('/create', [AdminCustomerController::class, 'create'])->name('admin.customer.create');
         Route::post('/store', [AdminCustomerController::class, 'store'])->name('admin.customer.store');
         Route::get('/edit/{customer}', [AdminCustomerController::class, 'edit'])->name('admin.customer.edit');
-        Route::put('/update/{customer}', [AdminCustomerController::class, 'update'])->name('admin.customer.update');
+        Route::put('/update/{customer}', [AdminProductController::class, 'update'])->name('admin.customer.update');
         Route::delete('/destroy/{customer}', [AdminCustomerController::class, 'destroy'])->name('admin.customer.destroy');
     });
-
 
     //admin-sales
     Route::prefix('sales')->group(function () {
@@ -75,7 +75,6 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
         Route::delete('/destroy/{sales}', [AdminSalesController::class, 'destroy'])->name('admin.sales.destroy');
         Route::get('/get-sales-data', [AdminSalesController::class, 'getSalesData']);
     });
-
 
     //admin-analytics
     Route::prefix('analytics')->group(function () {
@@ -90,14 +89,8 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
     });
 
-
-
-
 });
 
-
-
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
 
 require __DIR__ . '/auth.php';
