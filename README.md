@@ -1,150 +1,103 @@
-# CoffeeOS - Coffee Shop Management System
+# CoffeeOS
 
-A modern, open-source coffee shop management system built with **Laravel 9** (PHP 8+) and **Vue 3/Vite** frontend, using Tailwind CSS and Bootstrap. Manage products, orders, sales, customers, and inventory in one place.
+CoffeeOS is an open-source café and coffee-shop management application. It uses Laravel for server-side routing, authentication, authorization, validation, business logic, and persistence, with an integrated Svelte 5 and Tailwind CSS frontend.
 
-## Table of Contents
+## Stack
 
-- [Quick Start](#quick-start)
-- [Tech Stack](#tech-stack)
-- [Installation](#installation)
-- [Usage](#usage)
-- [API Endpoints](#api-endpoints)
-- [License](#license)
+- PHP 8.3 runtime (Docker development environment)
+- Laravel 9
+- Svelte 5
+- Tailwind CSS 3
+- Vite 5
+- MySQL 8 for local development and intended production database
 
-## Quick Start
+## Features
 
-To get CoffeeOS running locally:
+- Dashboard overview
+- Product catalog management
+- Point of sale and order management
+- Inventory levels and stock movements
+- Sales analytics
+- Business settings
+
+This project is under active revival. See [the roadmap](docs/ROADMAP.md) for phase status and [the architecture notes](docs/ARCHITECTURE.md) for implementation decisions.
+
+## Local development with Docker (recommended)
+
+Docker is the standard local development environment. It isolates PHP 8.3, Composer, Node.js 20, and MySQL from tools installed for your other projects. Only Docker Engine/Desktop and Docker Compose v2 are required.
+
+Clone the repository, enter its directory, and run:
 
 ```bash
-# 1. Install PHP dependencies
-composer install
-
-# 2. Install JavaScript dependencies
-npm install
-
-# 3. Build the frontend
-npm run build
-
-# 4. Copy and configure environment file
-cp .env.example .env
-# Edit .env with your database settings
-
-# 5. Generate application key
-php artisan key:generate
-
-# 6. Run migrations
-php artisan migrate
-
-# 7. Start the development servers
-# Terminal 1: PHP server
-php artisan serve
-
-# Terminal 2: Vite dev server (or use npm run dev)
-cd frontend && npm run dev
+./coffee setup
 ```
 
-Visit `http://localhost:8000` to access the application.
+The CoffeeOS command runner will:
+- Create `.env` from `.env.example` if needed.
+- Build the project PHP 8.3 image.
+- Install Composer dependencies in a persistent Docker volume.
+- Generate an application key only when one is not already configured.
+- Install npm dependencies using Node.js 20.
+- Start MySQL and wait for its health check.
+- Run database migrations and create the public storage link.
+- Start Laravel and the Vite development server.
 
-## Tech Stack
+Open [http://localhost:8000](http://localhost:8000) to sign in; after authentication, CoffeeOS opens the admin dashboard at `/admin`. The Vite development server runs on port `5173` for frontend assets and redirects its root page to the application.
 
-- **Backend:** Laravel 9, PHP 8+, MySQL
-- **Frontend:** Vue 3, Vite, Tailwind CSS v3, Bootstrap 5
-- **Key Packages:** Laravel Sanctum, morilog/jalali (Persian calendar), Laravel Pint
-- **Build Tools:** Composer, npm/Vite
+### Create the first administrator
 
-## Installation
+A fresh installation does not include a default administrator or shared password. After `./coffee setup` has completed, run:
 
-### Prerequisites
-
-- PHP 8.0 or higher with extensions: `pdo_mysql`, `mbstring`, `tokenizer`, `xml`, `ctype`, `json`
-- Node.js 16+ and npm
-- MySQL 5.7+ or MariaDB 10.2+
-
-### Steps
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/coffee-os.git
-   cd coffee-os
-   ```
-
-2. Install dependencies:
-   ```bash
-   composer install
-   npm install
-   npm run build
-   ```
-
-3. Configure environment:
-   ```bash
-   cp .env.example .env
-   # Set your database credentials in .env
-   ```
-
-4. Generate key and run migrations:
-   ```bash
-   php artisan key:generate
-   php artisan migrate
-   ```
-
-5. Start servers:
-   ```bash
-   php artisan serve  # runs on http://localhost:8000
-   # Or use your preferred local server setup
-   ```
-
-## Usage
-
-### Admin Dashboard
-
-Access the admin panel at `/admin` (requires authentication). The dashboard provides:
-
-- **Products** - Manage coffee products, prices, and descriptions
-- **Customers** - View and manage customer profiles
-- **Orders** - Process and track customer orders
-- **Sales** - View sales reports and analytics
-- **Analytics** - Statistical insights about shop performance
-- **Profile** - User profile management
-
-### API Endpoints
-
-The application includes the following API endpoints:
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/v1/product` | GET | List all products |
-| `/api/v1/send_sms` | POST | Send SMS verification code |
-| `/api/v1/verify_sms_code` | POST | Verify SMS code and login/register user |
-
-## API Endpoints
-
-### Products API
-
-```http
-GET /api/v1/product
+```bash
+./coffee artisan coffeeos:make-admin
 ```
-Returns a list of all products with their details (id, name, description, price, image location).
 
-### SMS Authentication
+Follow the prompts to create an administrator. The command asks for a phone number and a password (minimum 12 characters); passwords are entered interactively and are never printed. Sign in at `http://localhost:8000/auth/loginForm` using that phone number and password. If the phone number already belongs to a non-admin account, the command requires explicit confirmation before promoting it.
 
-```http
-POST /api/v1/send_sms
+
+### CoffeeOS command runner
+
+Use `./coffee help` to see all commands.
+
+| Command | Description |
+|---|---|
+| `./coffee setup` | First-time setup and start |
+| `./coffee start` | Start all services |
+| `./coffee stop` | Stop services without deleting data |
+| `./coffee restart` | Restart app and frontend |
+| `./coffee status` | Show service status |
+| `./coffee logs` | Follow app and frontend logs |
+| `./coffee shell` | Open a shell in the PHP container |
+| `./coffee migrate` | Run database migrations |
+| `./coffee artisan <args>` | Run an Artisan command |
+| `./coffee composer <args>` | Run Composer in PHP 8.3 |
+| `./coffee npm <args>` | Run npm in Node.js 20 |
+| `./coffee build` | Build production frontend assets |
+| `./coffee test` | Run Laravel tests |
+| `./coffee reset` | Destructively remove containers and all named volumes (asks for confirmation) |
+
+See [the complete Docker setup guide](docs/DOCKER-SETUP.md) for service details, database connections, persistence, and troubleshooting.
+
+## Local development without Docker
+
+A native workflow is still possible if you maintain compatible local PHP, Composer, Node.js, and MySQL installations. Use a PHP version compatible with the locked Composer dependencies. Docker is recommended to keep project toolchains isolated.
+
+## Production build
+
+```bash
+./coffee build
 ```
-Send an SMS verification code to a mobile number.
 
-```http
-POST /api/v1/verify_sms_code
-```
-Verify the SMS code and authenticate or register the user.
+Production deployment still requires a separately configured production runtime, secure environment variables, HTTPS, persistent storage, database backups, and release verification. The local Compose stack is not intended to be deployed unchanged as a production stack.
+
+## Verification
+
+GitHub Actions runs the frontend production build, Composer validation, PHP syntax checks, Laravel route registration, database migrations against SQLite, and the existing automated tests. The Docker configuration and command runner are committed but still require first-run validation on a developer machine. MySQL-specific staging verification and full POS, inventory, authorization, and browser end-to-end checks remain release sign-off items.
+
+## Project status
+
+CoffeeOS is in active development. The core dashboard, product catalog, point of sale, order management, inventory, analytics, and business settings are implemented. The project is not yet a production-certified release; see the roadmap and release-readiness notes for outstanding verification work.
 
 ## License
 
-CoffeeOS is open-source software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
-
----
-
-**Built with ❤️ using Laravel and Vue 3**
+MIT. See [LICENSE](LICENSE).

@@ -1,6 +1,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Cofee Light</title>
+<title>CoffeeOS</title>
+<link rel="icon" type="image/png" href="{{ asset('images/coffeeos-logo.png') }}">
 @vite('resources/css/app.css')
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{{ asset('admin-asset/css/tailwind.output.css') }}" />

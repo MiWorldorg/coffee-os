@@ -14,7 +14,7 @@
 @section('main')
     <div class="flex flex-col flex-1 py-4  pt-10">
         <h1 class="font-black text-4xl dark:text-amber-200">
-            آمار
+            Analytics
         </h1>
         <main class="h-full pb-16 overflow-y-auto p-50  pt-10">
 
@@ -23,8 +23,8 @@
 
                     <tr
                         class="text-xs font-semibold text-center text-gray-500  border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
-                        <th class="px-4 py-3"> تاریخ فروش </th>
-                        <th class="px-4 py-3">تعداد</th>
+                        <th class="px-4 py-3"> Sale Date </th>
+                        <th class="px-4 py-3">Quantity</th>
 
                     </tr>
 
@@ -52,7 +52,7 @@
                 <div
                     class="border-x-2 transition-all border-amber-200 border-opacity-0  hover:border-opacity-100 min-w-0 p-4 rounded-lg shadow-xs bg-gray-800 bg-opacity-30 backdrop-blur-sm">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
-                        نمودار تنوع اجناس
+                        Product Mix
                     </h4>
                     <canvas id="bar"></canvas>
                     <div class="flex justify-center mt-4 space-x-3 text-sm text-gray-600 dark:text-gray-400">
@@ -64,7 +64,7 @@
                 <div
                     class="border-x-2 transition-all border-amber-200 border-opacity-0  hover:border-opacity-100 min-w-0 p-4 rounded-lg shadow-xs bg-gray-800 bg-opacity-30 backdrop-blur-sm">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
-                        نمودار فروش
+                        Sales Chart
                     </h4>
                     <canvas id="line"></canvas>
                     <div class="flex justify-center mt-4 space-x-3 text-sm text-gray-600 dark:text-gray-400">

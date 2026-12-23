@@ -22,8 +22,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix("auth")->group( function (){
 
-    Route::get("loginForm",[LoginController::class,"ShowForm"])->name("loginForm");
-    Route::post("login",[LoginController::class,"login"])->name("login");
+    Route::get("loginForm",[LoginController::class,"ShowForm"])->middleware('guest')->name("loginForm");
+    Route::post("login",[LoginController::class,"login"])->middleware('guest')->name("login");
 
 
 
