@@ -3,7 +3,7 @@
 @section('main')
     <div class="flex flex-col flex-1 py-4  pt-10">
         <h1 class="font-black text-4xl dark:text-amber-200">
-            داشبورد
+            Dashboard
         </h1>
         <main class="h-full pb-16 overflow-y-auto p-50  pt-10">
 
@@ -21,7 +21,7 @@
                     </div>
                     <div>
                         <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-                            تعداد مشتریان
+                            Total Customers
                         </p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
                             {{$customer->count()}}
@@ -40,7 +40,7 @@
                     </div>
                     <div>
                         <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-                            مجموع قیمت فروش
+                            Total Sales Revenue
                         </p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
 
@@ -61,7 +61,7 @@
                     </div>
                     <div>
                         <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-                            تعداد فروش
+                            Total Sales
                         </p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
                             {{$sales->count()}}
@@ -81,7 +81,7 @@
                     </div>
                     <div>
                         <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-                            تنوع محصول
+                            Product Variety
                         </p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
                             {{$product->count()}}

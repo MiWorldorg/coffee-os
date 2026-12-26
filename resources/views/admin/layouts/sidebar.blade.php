@@ -2,7 +2,7 @@
         <aside class="z-20 hidden w-64 overflow-y-auto bg-white dark:bg-gray-800 md:block flex-shrink-0">
             <div class="py-4 text-gray-500 dark:text-gray-400">
                 <a class="mr-6 text-lg font-bold text-amber-800 dark:text-amber-500" href="#">
-                    CofeeLight
+                    CoffeeOS
                 </a>
                 {{-- dashboard menu --}}
                 <ul class="mt-6">
@@ -15,7 +15,7 @@
                                     d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
                             </svg>
 
-                            <span class="ml-4 px-2">داشبورد</span>
+                            <span class="ml-4 px-2">Dashboard</span>
                         </a>
                     </li>
                 </ul>
@@ -25,7 +25,7 @@
                     {{--   Users --}}
                     <li class="relative px-6 py-3">
 
-                        <a class="inline-flex items-center w-full text-sm font-normal font-peyda transition-colors duration-150 hover:text-gray-800 dark:hover:text-amber-500"
+                        <a class="inline-flex items-center w-full text-sm font-normal  transition-colors duration-150 hover:text-gray-800 dark:hover:text-amber-500"
                             href="{{ route('admin.user.index') }}">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
@@ -33,7 +33,7 @@
                                     d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                             </svg>
 
-                            <span class="ml-4 px-2">کاربران</span>
+                            <span class="ml-4 px-2">Users</span>
                         </a>
                     </li>
                     {{--   order --}}
@@ -47,7 +47,7 @@
                                     d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
                             </svg>
 
-                            <span class="ml-4 px-2">سفارشات</span>
+                            <span class="ml-4 px-2">Orders</span>
                         </a>
                     </li>
                     {{--   product --}}
@@ -61,7 +61,7 @@
                                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
                                 </path>
                             </svg>
-                            <span class="ml-4 px-2">محصولات</span>
+                            <span class="ml-4 px-2">Products</span>
                         </a>
                     </li>
 
@@ -77,7 +77,7 @@
                                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
                                 </path>
                             </svg>
-                            <span class="ml-4 px-2">مشتریان</span>
+                            <span class="ml-4 px-2">Customers</span>
                         </a>
                     </li>
 
@@ -94,7 +94,7 @@
                                     d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />
                             </svg>
 
-                            <span class="ml-4 px-2"> فروش </span>
+                            <span class="ml-4 px-2"> Sales </span>
                         </a>
                     </li>
 
@@ -114,7 +114,7 @@
                                     d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z" />
                             </svg>
 
-                            <span class="ml-4 px-2"> آمار </span>
+                            <span class="ml-4 px-2"> Analytics </span>
                         </a>
                     </li>
 
@@ -132,7 +132,7 @@
                                     d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                             </svg>
 
-                            <span class="ml-4 px-2"> صفحه کاربری </span>
+                            <span class="ml-4 px-2"> Profile </span>
                         </a>
                     </li>
 
@@ -154,7 +154,7 @@
             @keydown.escape="closeSideMenu">
             <div class="py-4 text-gray-500 dark:text-gray-400">
                 <a class="ml-6 text-lg font-bold text-gray-800 dark:text-amber-500" href="#">
-                    Windmill
+                    CoffeeOS
                 </a>
                 <ul class="mt-6">
                     <li class="relative px-6 py-3">

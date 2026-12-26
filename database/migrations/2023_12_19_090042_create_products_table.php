@@ -13,7 +13,7 @@ return new class extends Migration {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string("name");
-            $table->longText('description')->nullable()->default('توضیحات اولیه');
+            $table->longText('description')->nullable();
             $table->bigInteger('price')->nullable()->default(0);
             $table->string('image_location')->nullable();
             $table->timestamps();

@@ -1,35 +1,63 @@
 <?php
 
-use App\Http\Controllers\Admin\Dashboard\AdminDashboardController;
+use App\Http\Controllers\Admin\Dashboard\CoffeeOSDashboardDataController;
 use App\Http\Controllers\Admin\Profile\AdminProfileController;
 use App\Http\Controllers\Admin\User\AdminUserController;
 use App\Http\Controllers\Admin\Order\AdminOrderController;
 use App\Http\Controllers\Admin\Product\AdminProductController;
 use App\Http\Controllers\Admin\Customer\AdminCustomerController;
 use App\Http\Controllers\Admin\Sales\AdminSalesController;
+use App\Http\Controllers\Admin\Product\CoffeeOSProductController;
+use App\Http\Controllers\Admin\Order\CoffeeOSOrderController;
+use App\Http\Controllers\Admin\Inventory\CoffeeOSInventoryController;
+use App\Http\Controllers\Admin\Analytics\CoffeeOSAnalyticsController;
+use App\Http\Controllers\Admin\Settings\CoffeeOSSettingsController;
 
 use App\Http\Controllers\Admin\Analytic\AdminAnalyticController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
+|
 | Here is where you can register web routes for your application. These
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
+|
 */
+//->middleware(["auth","admin"])
 
 Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+    if (Auth::check() && Auth::user()->type === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
 
-//->middleware(["auth","admin"])
+    return redirect()->route('loginForm');
+})->name('root');
+
 Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
+
+    Route::get('/coffeeos-data', [CoffeeOSDashboardDataController::class, 'index']);
+    Route::get('/coffeeos-products', [CoffeeOSProductController::class, 'index']);
+    Route::post('/coffeeos-products', [CoffeeOSProductController::class, 'store']);
+    Route::post('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'update']);
+    Route::delete('/coffeeos-products/{product}', [CoffeeOSProductController::class, 'destroy']);
+    Route::get('/coffeeos-orders', [CoffeeOSOrderController::class, 'index']);
+    Route::post('/coffeeos-orders', [CoffeeOSOrderController::class, 'store']);
+    Route::patch('/coffeeos-orders/{order}/status', [CoffeeOSOrderController::class, 'updateStatus']);
+    Route::get('/coffeeos-analytics', [CoffeeOSAnalyticsController::class, 'index']);
+    Route::get('/coffeeos-settings', [CoffeeOSSettingsController::class, 'show']);
+    Route::put('/coffeeos-settings', [CoffeeOSSettingsController::class, 'update']);
+    Route::get('/coffeeos-inventory', [CoffeeOSInventoryController::class, 'index']);
+    Route::get('/coffeeos-inventory/movements', [CoffeeOSInventoryController::class, 'movements']);
+    Route::post('/coffeeos-inventory/{product}/adjust', [CoffeeOSInventoryController::class, 'adjust']);
 
     //admin-dashboard
 
-    Route::get("/", [AdminDashboardController::class, "index"])->name("admin.dashboard");
+
+    Route::view("/", "coffeeos")->name("admin.dashboard");
 
     //admin-user
     Route::prefix('user')->group(function () {
@@ -61,9 +89,10 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
         Route::get('/create', [AdminCustomerController::class, 'create'])->name('admin.customer.create');
         Route::post('/store', [AdminCustomerController::class, 'store'])->name('admin.customer.store');
         Route::get('/edit/{customer}', [AdminCustomerController::class, 'edit'])->name('admin.customer.edit');
-        Route::put('/update/{customer}', [AdminProductController::class, 'update'])->name('admin.customer.update');
+        Route::put('/update/{customer}', [AdminCustomerController::class, 'update'])->name('admin.customer.update');
         Route::delete('/destroy/{customer}', [AdminCustomerController::class, 'destroy'])->name('admin.customer.destroy');
     });
+
 
     //admin-sales
     Route::prefix('sales')->group(function () {
@@ -75,6 +104,7 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
         Route::delete('/destroy/{sales}', [AdminSalesController::class, 'destroy'])->name('admin.sales.destroy');
         Route::get('/get-sales-data', [AdminSalesController::class, 'getSalesData']);
     });
+
 
     //admin-analytics
     Route::prefix('analytics')->group(function () {
@@ -89,8 +119,14 @@ Route::prefix("admin")->middleware(["auth", "admin"])->group(function () {
 
     });
 
+
+
+
 });
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
+Route::redirect('/home', '/admin')->middleware('auth')->name('home');
+
 
 require __DIR__ . '/auth.php';

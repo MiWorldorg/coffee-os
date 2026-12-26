@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>صفحه رود</title>
+    <title>Sign In | CoffeeOS</title>
 
 
     <style>
@@ -18,7 +18,7 @@
 
 </head>
 
-<body dir="rtl" class="font-peyda">
+<body>
 
     <section class="bg-gray-50 dark:bg-gray-900 ">
         <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0 ">
@@ -28,7 +28,7 @@
                 <div class="p-6 space-y-4 md:space-y-6 sm:p-8 ">
                     <h1
                         class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
-                        به اکانت خود وارد شوید
+                        Sign in to your account
                     </h1>
                     <form class="space-y-4 md:space-y-6" method="POST" action="{{ route('login') }}">
                         @csrf
@@ -36,9 +36,9 @@
                         <div>
                             <label for="phone_number"
                                 class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
-                                شماره موبایل</label>
+                                Phone number</label>
                             <input id="phone_number" type="text"
-                                class="bg-amber-300 border border-amber-300 text-gray-900 sm:text-sm rounded-lg focus:ring-amber-600 focus:border-amber-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 @error('email') is-invalid @enderror"
+                                class="bg-amber-300 border border-amber-300 text-gray-900 sm:text-sm rounded-lg focus:ring-amber-600 focus:border-amber-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 @error('phone_number') is-invalid @enderror"
                                 name="phone_number" value="{{ old('phone_number') }}" autofocus>
                             @error('phone_number')
                                 <strong>{{ $message }}</strong>
@@ -49,9 +49,9 @@
                         <div>
 
                             <label for="password"
-                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">پسوورد</label>
+                                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
 
-                            <input type="text" name="password" id="password" placeholder="••••••••"
+                            <input type="password" name="password" id="password" placeholder="••••••••"
                                 class="form-control @error('password') is-invalid @enderror bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-amber-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 required autocomplete="current-password">
                             @error('password')
@@ -68,21 +68,19 @@
                                         class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-amber-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-primary-600 dark:ring-offset-gray-800">
                                 </div>
                                 <div class="ml-3 text-sm">
-                                    <label for="remember" class="text-gray-500 dark:text-gray-300">من را به یاد داشته
-                                        باش</label>
+                                    <label for="remember" class="text-gray-500 dark:text-gray-300">Remember me</label>
                                 </div>
                             </div>
                             @if (Route::has('password.request'))
                                 <a href="{{ route('password.request') }}"
-                                    class="text-sm font-medium text-amber-200 hover:underline dark:text-primary-500">فراموشی
-                                    پسوورد</a>
+                                    class="text-sm font-medium text-amber-200 hover:underline dark:text-primary-500">Forgot password?</a>
                             @endif
                         </div>
 
                         <div class="flex justify-center">
                             <button type="submit"
                                 class=" p-2 mb-2 overflow-hidden  text-gray-900 rounded-lg group bg-gradient-to-br from-amber-400 to-amber-100 group-hover:from-teal-300 group-hover:to-lime-300 dark:text-black dark:hover:text-white-900 focus:ring-4 focus:outline-none focus:ring-lime-200 dark:focus:ring-lime-800 hover:shadow-2xl hover:shadow-amber-200 transition-all">
-                                ورود
+                                Sign in
                             </button>
 
                         </div>

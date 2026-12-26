@@ -8,12 +8,12 @@
                 <table class="w-full table-fixed mb-6">
                     <thead>
                         <tr class="bg-grey-600 ">
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center font-peyda">
-                                ایدی</th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center ">وضعیت</th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center"> نام خریدار
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center ">
+                                ID</th>
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center ">Status</th>
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase  text-center"> Customer
                             </th>
-                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center">حذف</th>
+                            <th class="w-1/4 py-4 px-6 text-left text-gray-600 font-bold uppercase text-center">Delete</th>
 
                         </tr>
                     </thead>
@@ -26,12 +26,12 @@
                                     @if ($order->status == 0)
                                         <button>
                                             <a class="text-red-600"
-                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> تایید نشده</a>
+                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> Pending</a>
                                         </button>
                                     @elseif($order->status == 1)
                                         <button>
                                             <a class="text-green-500"
-                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> تایید شده</a>
+                                                href="{{ route('admin.order.changeStatus', $order->id) }}"> Completed</a>
                                         </button>
                                     @endif
                                 </td>
@@ -41,7 +41,7 @@
                                         action="{{ route('admin.order.destroy', $order->id) }}" method="POST">
                                         @csrf
                                         @method('delete')
-                                        <button type="submit" class="deleteButton" id="deleteButton">حذف</button>
+                                        <button type="submit" class="deleteButton" id="deleteButton">Delete</button>
                                     </form>
                                 </td>
 

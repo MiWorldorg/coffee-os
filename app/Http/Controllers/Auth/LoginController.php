@@ -15,24 +15,23 @@ class LoginController extends Controller
         return view("auth.loginForm");
     }
 
-    public function login(Request $request,User $user)
+    public function login(Request $request)
     {
 
         $inputs = $request->validate([
             'phone_number' => 'required',
             'password' => 'required',
         ]);
-        /* find user */
-        $user = User::where('phone_number', $request->phone_number)->first();
+        $user = User::where('phone_number', $inputs['phone_number'])->first();
 
-        if ($user && Auth::attempt(['phone_number' => $request->phone_number, 'password' => $request->password])) {
+        if ($user && $user->type === 'admin' && Auth::attempt($inputs)) {
+            $request->session()->regenerate();
 
-
-            return to_route("admin.dashboard");
-
-        }else{
-
-            return redirect()->back()->with("error to login ");
+            return to_route('admin.dashboard');
         }
+
+        return back()
+            ->withErrors(['phone_number' => 'These credentials do not match an administrator account.'])
+            ->onlyInput('phone_number');
     }
 }
